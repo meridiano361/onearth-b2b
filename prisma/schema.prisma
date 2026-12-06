@@ -1279,6 +1279,46 @@ model OeAlimentariOrdinato {
   @@map("oe_alimentari_ordinato")
 }
 
+// ─── OE Benessere ─────────────────────────────────────────────────────────────
+
+model OeBenessereProdotto {
+  id               String   @id @default(cuid())
+  codice           String?
+  barcode          String?
+  fornitore        String?
+  nome             String
+  formato          String?
+  ivaPerc          Float    @default(22) @map("iva_perc")
+  costoIi          Float    @default(0)  @map("costo_ii")
+  pvpIi            Float    @default(0)  @map("pvp_ii")
+  pvpConsigliato   Float?                @map("pvp_consigliato")
+  prezziConfermati Boolean  @default(false) @map("prezzi_confermati")
+  fotoUrl          String?               @map("foto_url")
+  lotto            String?
+  ingredienti      String?
+  note             String?
+  ordine           Int      @default(0)
+  updatedAt        DateTime @updatedAt   @map("updated_at")
+
+  fabbisognoEmpori OeBenessereFabbisognoEmpori[]
+
+  @@map("oe_benessere_prodotti")
+}
+
+model OeBenessereFabbisognoEmpori {
+  prodottoId String   @map("prodotto_id")
+  emporio    String
+  qta        Int      @default(0)
+  giacenza   Int      @default(0)
+  ordinato   Int      @default(0)
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  prodotto OeBenessereProdotto @relation(fields: [prodottoId], references: [id], onDelete: Cascade)
+
+  @@id([prodottoId, emporio])
+  @@map("oe_benessere_fabbisogno_empori")
+}
+
 model OeCesto {
   codice         String   @id
   descrizione    String   @default("")
